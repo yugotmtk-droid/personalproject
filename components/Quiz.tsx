@@ -19,7 +19,14 @@ function shuffle<T>(items: T[]): T[] {
 function createQuizSet(): QuizQuestion[] {
   // 毎回10問のうち3問を取材レポート、残り7問をRecycle問題から出題する。
   const interview = shuffle(interviewQuizQuestions).slice(0, 3);
-  const general = shuffle(generalQuizQuestions).slice(0, 7);
+  // 同じ基本問題の言い換えは、1回のクイズに1問まで出す。
+  const uniqueGeneral = new Map<number, QuizQuestion>();
+  for (const question of shuffle(generalQuizQuestions)) {
+    if (!uniqueGeneral.has(question.baseQuestionId)) {
+      uniqueGeneral.set(question.baseQuestionId, question);
+    }
+  }
+  const general = Array.from(uniqueGeneral.values()).slice(0, 7);
   return shuffle([...interview, ...general]);
 }
 

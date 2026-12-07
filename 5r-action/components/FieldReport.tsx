@@ -41,8 +41,8 @@ export default function FieldReport({ language, furigana }: Props) {
     ? [
         ["昇華転写紙", "特殊なインクやコーティングがリサイクルの過程で除去できないため品質低下につながる。アイロンプリント紙など。"],
         ["感熱性発泡紙", "熱で簡単に膨らむため、機械の故障につながる恐れがある。点字印刷物など。"],
-        ["強い匂いの紙", "リサイクルプロセスをへても匂いは残り続けるため、再生紙の品質低下になる恐れがある。洗剤の箱など。"],
-        ["ロウ引き段ボール", "簡単に水で溶けないため、溶け残った物が機械に付着すると、機械の故障原因につながります。水産物の輸送箱など。"],
+        ["強い匂いの紙", "再生工程を経てもにおいが残り、再生紙の品質が低下するおそれがある。洗剤の箱など。"],
+        ["ロウ引き段ボール", "簡単に水で溶けないため、溶け残った物が機械に付着すると、機械の故障の原因になります。水産物の輸送箱など。"],
       ]
     : [
         ["Sublimation paper", "Heat-transfer paper can lower recycled-paper quality."],
@@ -62,7 +62,7 @@ export default function FieldReport({ language, furigana }: Props) {
             </h2>
             <p className="field-report-lead field-report-lead-one-line">
               {ja ? (
-                <J>資源が再び材料になるまでの構図を、奥山商店株式会社への取材をもとに理解しよう。</J>
+                <J>回収された資源が再び材料になるまでの工程を、奥山商店株式会社への取材をもとに理解しよう。</J>
               ) : (
                 "Based on an interview with Okuyama Shoten Co., Ltd., this visual report follows materials from collection to sorting, compression, and reuse."
               )}
@@ -74,7 +74,7 @@ export default function FieldReport({ language, furigana }: Props) {
           <div className="report-company-intro-copy">
             <p className="eyebrow">INTERVIEW / COMPANY</p>
             <h3 id="company-intro-title" className="one-line-title">{ja ? <J>奥山商店株式会社について</J> : "First, meet Okuyama Shoten Co., Ltd."}</h3>
-            <p>{ja ? <J>奥山商店株式会社は日頃から私たちが普段何気なく捨てているゴミを資源として活用できるようにする会社です。特に腰を中心に回収しています。下の数字はそれぞれの会社を象徴する三つの数字です。</J> : "The three figures below are a quick company introduction so you know whose work this report follows before exploring the recycling process."}</p>
+            <p>{ja ? <J>奥山商店株式会社は日頃から私たちが普段何気なく捨てているゴミを資源として活用できるようにする会社です。主に古紙を回収しています。下の数字は奥山商店さんを象徴する三つの数字です。</J> : "The three figures below are a quick company introduction so you know whose work this report follows before exploring the recycling process."}</p>
           </div>
           <a className="report-company-badge" href="https://okuyama-syouten.co.jp/" target="_blank" rel="noreferrer">
             <span aria-hidden="true">🏢</span>
@@ -85,7 +85,7 @@ export default function FieldReport({ language, furigana }: Props) {
         <div className="report-metric-strip" aria-label={ja ? "奥山商店株式会社を知る3つの数字" : "Three figures about Okuyama Shoten"}>
           <article>
             <span className="metric-label">{ja ? <J>地域との歴史</J> : "HISTORY"}</span>
-            <strong>50+</strong>
+            <strong>{ja ? "50" : "50+"}</strong>
             <p>{ja ? <J>年以上、地域に根ざす</J> : "years rooted in the community"}</p>
             <small>{ja ? <J>会社の歩みを示す数字</J> : "A snapshot of the company's history"}</small>
           </article>
@@ -96,10 +96,10 @@ export default function FieldReport({ language, furigana }: Props) {
             <small>{ja ? <J>西東京・東久留米・東村山</J> : "Nishitokyo / Higashikurume / Higashimurayama"}</small>
           </article>
           <article>
-            <span className="metric-label">{ja ? <J>主に回収してるもの</J> : "MAIN COLLECTION ITEMS"}</span>
-            <strong>4</strong>
-            <p>{ja ? <J>新聞・雑誌・段ボール・牛乳パック</J> : "newspaper, magazines, cardboard, and milk cartons"}</p>
-            <small>{ja ? <J>会社が主に回収する紙資源の種類</J> : "The main paper resources the company collects"}</small>
+            <span className="metric-label">{ja ? <J>対応エリア</J> : "SERVICE AREA"}</span>
+            <strong>7</strong>
+            <p>{ja ? <J>市を対応エリアとして掲載</J> : "cities listed in its service area"}</p>
+            <small>{ja ? <J>会社が地域で担う範囲を示す数字</J> : "A snapshot of the service footprint"}</small>
           </article>
         </div>
 
@@ -193,9 +193,9 @@ export default function FieldReport({ language, furigana }: Props) {
             <p>{ja ? <J>以下は取材で聞いた数値で表せる古紙、再生紙の現状とみられる問題などです。</J> : "These figures were reported in the interview and are shown here to make their impact easier to grasp."}</p>
           </div>
           <div className="challenge-number-grid">
-            <article className="challenge-number-card decline"><span>{ja ? <J>新聞の回収量</J> : "Newspaper collection"}</span><strong>約 -20%</strong><p>{ja ? <J>毎年新聞の回収量は減少傾向にある</J> : "Newspaper collection is declining each year"}</p></article>
-            <article className="challenge-number-card decline"><span>{ja ? <J>雑誌・雑紙</J> : "Magazines / mixed paper"}</span><strong>約 -10%</strong><p>{ja ? <J>毎年雑誌・雑紙の回収量も同じく減少傾向にある</J> : "Magazine and mixed-paper collection is also declining each year"}</p></article>
-            <article className="challenge-number-card fire"><span>{ja ? <J>1台あたりの回収車代</J> : "Cost per collection truck"}</span><strong className="packer-price">{ja ? "約1,000万円" : "about ¥10M"}</strong><p>{ja ? <J>新車価格の目安</J> : "approximate replacement cost"}</p></article>
+            <article className="challenge-number-card decline"><span>{ja ? <J>新聞の回収量</J> : "Newspaper collection"}</span><strong>{ja ? "約−20%" : "Down about 20%"}</strong><p>{ja ? <J>毎年新聞の回収量は減少傾向にある</J> : "Newspaper collection is declining each year"}</p></article>
+            <article className="challenge-number-card decline"><span>{ja ? <J>雑誌・雑紙</J> : "Magazines / mixed paper"}</span><strong>{ja ? "約−10%" : "Down about 10%"}</strong><p>{ja ? <J>毎年雑誌・雑紙の回収量も同じく減少傾向にある</J> : "Magazine and mixed-paper collection is also declining each year"}</p></article>
+            <article className="challenge-number-card fire"><span>{ja ? <J>主に回収してるもの</J> : "MAIN COLLECTION ITEMS"}</span><strong className="packer-price">4</strong><p>{ja ? <J>新聞・雑誌・段ボール・牛乳パック</J> : "newspaper, magazines, cardboard, and milk cartons"}</p></article>
           </div>
         </section>
 

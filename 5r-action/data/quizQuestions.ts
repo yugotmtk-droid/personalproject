@@ -10,7 +10,7 @@ export type QuizQuestion = {
   explanationEn: string;
 };
 
-const base: Omit<QuizQuestion, "id">[] = [
+const base: (Omit<QuizQuestion, "id"> & { standalone?: boolean })[] = [
   { category: "recycle", questionJa: "Recycleのために最初に大切なことは？", questionEn: "What is an important first step for recycling?", optionsJa: ["地域のルールに従って分別する", "全部同じ袋に入れる", "中身を残したまま出す", "回収場所の外に置く"], optionsEn: ["Sort by local rules", "Put everything in one bag", "Leave contents inside", "Leave it outside the collection point"], answer: 0, explanationJa: "正しく分けることが、回収後の選別や再資源化につながります。", explanationEn: "Correct sorting supports later sorting and material recovery." },
   { category: "recycle", questionJa: "古紙として回収しやすいものは？", questionEn: "Which item is generally easier to recycle as waste paper?", optionsJa: ["きれいな段ボール", "強い匂いのついた紙箱", "ロウ引き段ボール", "油で汚れた紙"], optionsEn: ["Clean cardboard", "Strongly scented paper box", "Wax-coated cardboard", "Oil-stained paper"], answer: 0, explanationJa: "きれいな段ボールは古紙として再資源化しやすい一方、加工や汚れのある紙は禁忌品になることがあります。", explanationEn: "Clean cardboard is easier to recover, while coated or contaminated paper may be unsuitable." },
   { category: "recycle", questionJa: "ペットボトルを回収に出す前に望ましいことは？", questionEn: "What should you do before putting a PET bottle out for recycling?", optionsJa: ["中を空にし、地域ルールに合わせて出す", "中身を残して出す", "他のごみを詰める", "汚れたまま密封する"], optionsEn: ["Empty it and follow local rules", "Leave liquid inside", "Fill it with other waste", "Seal it while dirty"], answer: 0, explanationJa: "中身を空にして地域ルールに従うことで、回収後の再資源化につながりやすくなります。", explanationEn: "Emptying the bottle and following local rules makes recovery easier." },
@@ -18,9 +18,9 @@ const base: Omit<QuizQuestion, "id">[] = [
   { category: "recycle", questionJa: "牛乳パックを正しく回収すると、何に再生されることがある？", questionEn: "What can properly recycled milk cartons become?", optionsJa: ["トイレットペーパーやティッシュ", "アルミ缶", "ガラス板", "乾電池"], optionsEn: ["Toilet paper or tissues", "Aluminum cans", "Glass panels", "Batteries"], answer: 0, explanationJa: "牛乳パックは家庭紙へ再生される例が紹介されています。", explanationEn: "Milk cartons can be recycled into household paper products." },
   { category: "recycle", questionJa: "リサイクルで分別が必要な大きな理由は？", questionEn: "Why is sorting important in recycling?", optionsJa: ["品目ごとに再生後の用途が違うから", "すべて同じ製品になるから", "分別すると必ず燃えるから", "回収車が色を判断できないから"], optionsEn: ["Different materials have different recycled uses", "Everything becomes the same product", "Sorting always causes burning", "Collection trucks cannot see colors"], answer: 0, explanationJa: "紙でも新聞・雑誌・段ボールなどで再生後の用途が異なるため、分別が重要です。", explanationEn: "Even among paper, different types have different recycled uses, so sorting matters." },
   { category: "recycle", questionJa: "紙マークについて正しい説明は？", questionEn: "Which statement about the paper mark is correct?", optionsJa: ["紙が原料であることを示すが、リサイクル可否とは別", "必ず古紙回収できることを示す", "燃やしてよいことだけを示す", "海外製品だけにつく"], optionsEn: ["It shows paper is used as material, not whether it is recyclable", "It always means recyclable as waste paper", "It only means the item may be burned", "It is only used on imported products"], answer: 0, explanationJa: "紙マークは原料が紙であることを示すもので、古紙としてのリサイクル適性とは同じではありません。", explanationEn: "The paper mark indicates paper content; it does not by itself guarantee recyclability as waste paper." },
-  { category: "recycle", questionJa: "リサイクル工程で禁忌品を混ぜないことが重要なのはなぜ？", questionEn: "Why should prohibited contaminants be kept out of paper recycling?", optionsJa: ["機械トラブルや再生紙の品質低下を防ぐため", "紙の色を濃くするため", "回収袋を重くするため", "回収回数を増やすため"], optionsEn: ["To prevent machine trouble and poor recycled-paper quality", "To make paper darker", "To make bags heavier", "To increase collection frequency"], answer: 0, explanationJa: "禁忌品は再生工程のトラブルや完成した紙の品質低下につながることがあります。", explanationEn: "Contaminants can disrupt recycling equipment and reduce recycled-paper quality." },
-  { category: "recycle", questionJa: "回収された古紙を圧縮する目的として適切なのは？", questionEn: "Why is collected waste paper compressed?", optionsJa: ["運びやすくして輸送効率を高めるため", "紙をすぐ燃やすため", "紙に香りをつけるため", "紙を水に溶かすため"], optionsEn: ["To make it easier and more efficient to transport", "To burn it immediately", "To add fragrance", "To dissolve it in water"], answer: 0, explanationJa: "古紙を大きな塊に圧縮することで、運搬しやすくなり輸送効率が上がります。", explanationEn: "Compressing paper into dense bales improves handling and transport efficiency." },
-  { category: "recycle", questionJa: "Recycleを実践的な解決方法として学ぶとき、重要な視点は？", questionEn: "What is important when learning Recycle as a practical solution?", optionsJa: ["捨てた後の回収・選別・加工まで知る", "リサイクルという言葉だけ覚える", "商品の名前だけ暗記する", "分別ルールを無視する"], optionsEn: ["Understand collection, sorting, and processing after disposal", "Only memorize the word recycle", "Only memorize product names", "Ignore sorting rules"], answer: 0, explanationJa: "このサイトでは、知識だけでなく、廃棄物が資源へ戻る具体的な仕組みを知ることを重視しています。", explanationEn: "This site focuses on understanding the real process that turns discarded materials back into resources." },
+  { category: "recycle", standalone: true, questionJa: "リサイクル工程で禁忌品を混ぜないことが重要なのはなぜ？", questionEn: "Why should prohibited contaminants be kept out of paper recycling?", optionsJa: ["機械トラブルや再生紙の品質低下を防ぐため", "紙の色を濃くするため", "回収袋を重くするため", "回収回数を増やすため"], optionsEn: ["To prevent machine trouble and poor recycled-paper quality", "To make paper darker", "To make bags heavier", "To increase collection frequency"], answer: 0, explanationJa: "禁忌品は再生工程のトラブルや完成した紙の品質低下につながることがあります。", explanationEn: "Contaminants can disrupt recycling equipment and reduce recycled-paper quality." },
+  { category: "recycle", standalone: true, questionJa: "回収した古紙を圧縮する目的は何ですか？", questionEn: "Why is collected waste paper compressed?", optionsJa: ["運びやすくして輸送効率を高めるため", "紙をすぐ燃やすため", "紙に香りをつけるため", "紙を水に溶かすため"], optionsEn: ["To make it easier and more efficient to transport", "To burn it immediately", "To add fragrance", "To dissolve it in water"], answer: 0, explanationJa: "古紙を大きな塊に圧縮することで、運搬しやすくなり輸送効率が上がります。", explanationEn: "Compressing paper into dense bales improves handling and transport efficiency." },
+  { category: "recycle", standalone: true, questionJa: "リサイクルを実践するうえで、分別に加えて何を知っておくことが大切ですか？", questionEn: "Besides sorting, what should you learn to put recycling into practice?", optionsJa: ["捨てた後の回収・選別・加工まで知る", "リサイクルという言葉だけ覚える", "商品の名前だけ暗記する", "分別ルールを無視する"], optionsEn: ["Understand collection, sorting, and processing after disposal", "Only memorize the word recycle", "Only memorize product names", "Ignore sorting rules"], answer: 0, explanationJa: "このサイトでは、知識だけでなく、廃棄物が資源へ戻る具体的な仕組みを知ることを重視しています。", explanationEn: "This site focuses on understanding the real process that turns discarded materials back into resources." },
 ];
 
 const variants = [
@@ -32,14 +32,19 @@ const variants = [
   ["リサイクルを学ぶとき", "When learning about recycling"], ["家族と分別するとき", "When sorting with family"], ["友達と片づけるとき", "When cleaning up with friends"], ["地域の回収ルールを見るとき", "When checking local recycling rules"], ["使い終わった物を手放すとき", "When letting go of used items"],
 ];
 
-export const generalQuizQuestions: QuizQuestion[] = Array.from({ length: 300 }, (_, index) => {
-  const source = base[index % base.length];
+export const generalQuizQuestions = Array.from({ length: 300 }, (_, index) => {
+  const baseQuestionId = index % base.length;
+  const source = base[baseQuestionId];
   const variant = variants[Math.floor(index / base.length) % variants.length];
+  const useContext = !source.standalone && variant[1] !== "After finishing a drink";
   return {
     ...source,
     id: index + 1,
-    questionJa: `${variant[0]}、${source.questionJa}`,
-    questionEn: `${variant[1]}, ${source.questionEn.charAt(0).toLowerCase()}${source.questionEn.slice(1)}`,
+    baseQuestionId,
+    questionJa: useContext ? `${variant[0]}、${source.questionJa}` : source.questionJa,
+    questionEn: useContext
+      ? `${variant[1]}, ${source.questionEn.charAt(0).toLowerCase()}${source.questionEn.slice(1)}`
+      : source.questionEn,
   };
 });
 

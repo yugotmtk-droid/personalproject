@@ -40,7 +40,7 @@ export default function RecycleFocus({ language, furigana }: Props) {
         </h2>
         <p className="focus-purpose-copy">
           {ja ? (
-            <J>リサイクルとは以下の5つの5Rと呼ばれる5つの社会問題を解決する考え方の一つです。</J>
+            <J>リサイクルとは下の5Rと呼ばれる環境、社会問題を解決するための五つの考え方の一つです。</J>
           ) : (
             "Recycling is one of the five ideas known as the 5Rs for addressing social and environmental problems related to waste."
           )}
@@ -75,7 +75,7 @@ export default function RecycleFocus({ language, furigana }: Props) {
         <div className="recycle-definition-copy">
           <p className="eyebrow">{ja ? <J>リサイクルの工程</J> : "RECYCLE IN PRACTICE"}</p>
           <h3 className="one-line-title">
-            {ja ? <J>捨てるで終わるのではなく、次に繋げる。</J> : "From used item to next resource."}
+            {ja ? <J>捨てて終わるのではなく、次に繋げる。</J> : "From used item to next resource."}
           </h3>
           <p className="recycle-definition-sentence desktop-one-line-copy">
             {ja ? (

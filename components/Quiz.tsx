@@ -13,7 +13,12 @@ type Props = { language: Language; furigana: boolean };
 type AnswerRecord = { questionId: number; selected: number; correct: boolean };
 
 function shuffle<T>(items: T[]): T[] {
-  return [...items].sort(() => Math.random() - 0.5);
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
 }
 
 function createQuizSet(): QuizQuestion[] {
@@ -27,7 +32,15 @@ function createQuizSet(): QuizQuestion[] {
     }
   }
   const general = Array.from(uniqueGeneral.values()).slice(0, 7);
-  return shuffle([...interview, ...general]);
+  return shuffle([...interview, ...general]).map((question) => {
+    const optionOrder = shuffle(question.optionsJa.map((_, index) => index));
+    return {
+      ...question,
+      optionsJa: optionOrder.map((index) => question.optionsJa[index]),
+      optionsEn: optionOrder.map((index) => question.optionsEn[index]),
+      answer: optionOrder.indexOf(question.answer),
+    };
+  });
 }
 
 export default function Quiz({ language, furigana }: Props) {
